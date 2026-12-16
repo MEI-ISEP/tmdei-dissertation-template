@@ -1,0 +1,91 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TMDEI Preparation for Dissertation (PREPD) report
+%
+% Simplified report: shorter front matter (no dedication, acknowledgements,
+% second-language abstract or committee) and a lighter structure.
+% Uses the same class (tmdei-style) with the `prepd' option.
+% Build with: make prepd.pdf
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[
+11pt,
+oneside, % A report is usually read on screen or printed single sided
+english, % english or portuguese; delete temporary files if you change language (make clean)
+singlespacing,
+liststotoc,
+parskip,
+nohyperreflinkcolor,
+headsepline,
+prepd, % Simplified PREPD report (title page without evaluation committee)
+]{tmdei-style}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+\usepackage[style=authoryear-comp,backend=biber]{biblatex}
+\addbibresource{mainbibliography.bib}
+
+\makeglossaries
+
+%----------------------------------------------------------------------------------------
+%	REPORT INFORMATION
+%----------------------------------------------------------------------------------------
+
+\thesistitle{{[}Provisional Title{]}} % Clearly delimited topic; avoid generic titles
+%\thesissubtitle{{[}Subtitle{]}}
+\author{John \textsc{Smith}}
+\subjectarea{Computer Systems} % Computer Systems, Information and Knowledge Systems, Graphics, Systems and Multimedia, Software Engineering
+\supervisor{Dr. James \textsc{Smith}}
+%\cosupervisor{Dr. Jack \textsc{Smith}}
+\keywords{Keyword1, ..., Keyword6}
+\thesisdate{Porto, \today}
+
+\hypersetup{pdftitle=\ttitle}
+\hypersetup{pdfauthor=\authorname}
+\hypersetup{pdfkeywords=\keywordnames}
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	FRONT MATTER
+%----------------------------------------------------------------------------------------
+
+\input{frontmatter/glossary} % Acronyms are shared with the dissertation template
+
+\frontmatter
+\pagestyle{plain}
+
+\maketitlepage
+
+\begin{abstract}
+Write a short abstract (about 200 words) summarising the context, the problem, the objectives and the proposed methodology of the dissertation.
+\end{abstract}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% Uncomment if you define acronyms in frontmatter/glossary.tex and use them with \gls{...}
+%\glsresetall
+%\printglossary[title=\listacronymname,type=\acronymtype,style=long]
+
+\mainmatter
+\pagestyle{thesis}
+
+%----------------------------------------------------------------------------------------
+%	MAIN BODY
+%----------------------------------------------------------------------------------------
+
+\input{prepd/introduction}
+\input{prepd/stateofart}
+\input{prepd/methodology} % State of the art and methodology can be swapped, depending on the project
+\input{prepd/workplan}
+
+%----------------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%----------------------------------------------------------------------------------------
+
+\printbibliography[heading=bibintoc]
+
+\end{document}

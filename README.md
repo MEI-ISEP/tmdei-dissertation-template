@@ -64,6 +64,20 @@ Make sure you have the following tools installed: **pdflatex**, **makeglossaries
 |tikz|Required for creating graphics programmatically (can be removed if not used)|
 |pgfplots|Required for drawing high--quality function plots (can be removed if not used)|
 
+## PREPD report (Preparation for Dissertation)
+
+`prepd.tex` is a simplified report for the PREPD course. It uses the same class with the `prepd` option, so the title page has the course description and no evaluation committee, and the front matter is reduced to the abstract and the lists of contents, figures and tables. Its chapters (introduction, state of the art, proposed methodology including ethics, work plan) are in `prepd/`. Fill in the information block at the top of `prepd.tex`; the bibliography and acronyms (`frontmatter/glossary.tex`) are shared with the dissertation. Adjust the structure to what your supervisor asks for.
+
+`make` builds both documents; use `make main.pdf` or `make prepd.pdf` for just one.
+
+## Changing the title page logos
+
+The ISEP and UTP logos are defined by `\titlelogos` in `tmdei-style.cls`. To use different ones, add to `main.tex`:
+
+```latex
+\renewcommand{\titlelogos}{\includegraphics[height=0.3in]{path/to/logo.pdf}}
+```
+
 ## Who do I talk to? ##
 
 * Nuno Pereira (nap@isep.ipp.pt) and 

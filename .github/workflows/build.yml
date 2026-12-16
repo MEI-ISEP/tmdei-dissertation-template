@@ -1,0 +1,26 @@
+name: Build PDF
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-extra texlive-fonts-extra texlive-science \
+            texlive-pictures texlive-bibtex-extra texlive-lang-portuguese \
+            biber latexmk make
+      - name: Build
+        run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdfs
+          path: |
+            main.pdf
+            prepd.pdf

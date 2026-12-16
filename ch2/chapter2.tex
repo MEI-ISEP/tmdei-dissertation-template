@@ -86,6 +86,8 @@ This template is composed of several files and folders. The folder names are mos
 
 \keyword{ch1, ch2, ...} -- these are the folders where you put the contents of each chapter. Each chapter should go in its own separate folder. Inside each chapter folder there is one (or more) \keyword{.tex} with the contents of the chapter, and an \keyword{assets} folder which contains the figures and other graphical elements of the chapter (such as algorithms, source code, plots, ...).
 
+\keyword{prepd} -- this is the folder with the chapters of the PREPD report (see Section~\ref{sec:prepd}).
+
 \keyword{appendices} -- this is the folder where you put the appendices. Each appendix should go into its own separate \file{.tex} file. An example and template are included in the directory.
 
 \keyword{build} -- this is the folder where the output of building your document is put. Everytime you build your document,
@@ -103,9 +105,11 @@ Included are also several files, most of them are plain text and you can see the
 
 \keyword{main.tex} -- this is an important file. This is the file that you tell \LaTeX{} to compile to produce your thesis as a PDF file. It contains the framework and constructs that tell \LaTeX{} how to layout the thesis. It is heavily commented so you can read exactly what each line of code does and why it is there. After you put your own information into the \emph{THESIS INFORMATION} block -- you have now started your thesis!
 
+\keyword{prepd.tex} -- the file that you compile to produce the report for the Preparation for Dissertation (PREPD) course (see Section~\ref{sec:prepd}).
+
 \keyword{Makefile} -- this is an important file. This file describes the steps that need to be taken to transform the \keyword{main.tex} into a PDF file. It uses the command \keyword{latexmk} which knows how to properly build a \LaTeX{} source file. To use it, open a command line and type \keyword{make} in the base folder of the template. You can also remove temporary files with \keyword{make clean}. 
 
-\keyword{latexmk.rc} -- this file is required to appropriately build documents with glossaries using \keyword{latexmk}. Essentially, it tells \keyword{latexmk} that it also needs to run the command  \keyword{makeglossaries} to build the document.
+\keyword{.latexmkrc} -- this file is required to appropriately build documents with glossaries using \keyword{latexmk}. Essentially, it tells \keyword{latexmk} that it also needs to run the command  \keyword{makeglossaries} to build the document.
 
 \subsection{Building the Document}
 
@@ -176,6 +180,25 @@ The contents pages, list of figures, tables, algorithms and source code are all 
 Next you have a list of abbreviations used in the thesis, then a list of the physical constants and numbers you refer to and finally, a list of mathematical symbols used in any formulae. You can omit these tables, but making the effort to fill these tables means the reader has a one-stop place to refer to instead of searching the internet and references to try and find out what you meant by certain abbreviations or symbols.
 
 The list of symbols is split into the Roman and Greek alphabets. Whereas the abbreviations and symbols ought to be listed in alphabetical order (and this is \emph{not} done automatically for you) the list of physical constants should be grouped into similar themes.
+
+%----------------------------------------------------------------------------------------
+
+\section{The PREPD Report (\code{prepd.tex})}
+\label{sec:prepd}
+
+Before the dissertation itself, students deliver a report for the course Preparation for Dissertation (PREPD). This report has a simpler structure than the dissertation, and the template supports it with the same class file, so that the formatting, the bibliography and the acronyms are shared with the dissertation.
+
+The report is produced from the file \file{prepd.tex}, whose chapters are in the \file{prepd} folder. To build it, run \code{make prepd.pdf}; running \code{make} builds both the report and the dissertation. The class option \option{prepd}, used in \file{prepd.tex}, makes the following changes with respect to the dissertation:
+
+\begin{itemize}
+  \item the title page describes the PREPD report and does not include the evaluation committee;
+  \item the front matter is reduced to the title page, a single abstract (in the language of the report), the table of contents and the lists of figures and tables. There are no dedication, acknowledgements, second-language abstract or list of symbols (the list of acronyms is available but commented out);
+  \item the document is single sided by default.
+\end{itemize}
+
+The report is organised in four chapters, each with a short description and example sections with comments that guide what to write. These sections are only examples, not mandatory contents, and there can be more: the last section, ``\ldots{}'', is a placeholder for the topics specific to your work. The suggested contents are: the introduction (context, problem, stakeholders, research questions, objectives and contributions), the state of the art (search methodology, background, existing approaches, comparison and systematization, and the research gap), the proposed methodology (approach, data, techniques, validation, and ethical and professional considerations) and the work plan (tasks until the end of PREPD, deliverables, milestones and a Gantt chart). Depending on the project, the state of the art may come after the methodology: swap the corresponding \verb|\input{...}| lines. The chapters are only a starting point: adapt the structure to the recommendations of your supervisor, by adding, removing or renaming the files in the \file{prepd} folder and the corresponding \verb|\input{...}| lines in \file{prepd.tex}.
+
+As in the dissertation, fill in the information about the work, yourself and your supervisor(s) at the top of \file{prepd.tex}. The bibliography file (\file{mainbibliography.bib}) and the acronyms (\file{frontmatter/glossary.tex}) are shared between the two documents. When you start writing your dissertation, you can reuse the text and the references of the report by copying them to the chapters of \file{main.tex}.
 
 %----------------------------------------------------------------------------------------
 
