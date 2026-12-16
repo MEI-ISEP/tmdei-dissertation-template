@@ -2,11 +2,11 @@
 # You want latexmk to *always* run, because make does not have all the info.
 # Also, include non-file targets in .PHONY so they are run regardless of any
 # file of the given name existing.
-.PHONY: main.pdf all clean
+.PHONY: main.pdf prepd.pdf all clean
 
 # The first rule in a Makefile is the one executed by default ("make"). It
 # should always be the "all" rule, so that "make" and "make all" are identical.
-all: main.pdf
+all: main.pdf prepd.pdf
 
 # CUSTOM BUILD RULES
 
@@ -31,11 +31,16 @@ all: main.pdf
 # missing file reference and interactively asking you for an alternative.
 
 main.pdf: main.tex
-	latexmk -r latexmk.rc -outdir=build -auxdir=build  -pdf -pdflatex="pdflatex -interaction=nonstopmode" -use-make main.tex
+	latexmk -r .latexmkrc -outdir=build -auxdir=build  -pdf -pdflatex="pdflatex -interaction=nonstopmode" -use-make main.tex
 	@-mv ./build/main.pdf ./ 2>/dev/null  
 
+# PREPD (Preparation for Dissertation) report
+prepd.pdf: prepd.tex
+	latexmk -r .latexmkrc -outdir=build -auxdir=build  -pdf -pdflatex="pdflatex -interaction=nonstopmode" -use-make prepd.tex
+	@-mv ./build/prepd.pdf ./ 2>/dev/null
+
 clean:
-	latexmk -r latexmk.rc -outdir=build -auxdir=build -C
+	latexmk -r .latexmkrc -outdir=build -auxdir=build -C
 
 clean-all:
 	@-rm -Rf `biber --cache` # might return error if files do not exist; this will not work in windows...

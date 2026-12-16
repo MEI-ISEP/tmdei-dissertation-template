@@ -43,6 +43,7 @@
 \newbool{hyperreflinkcolor}
 \booltrue{hyperreflinkcolor}
 \newbool{headsepline}
+\newbool{prepd}
 
 \DeclareOption{nohyperref}{\boolfalse{hyperrefsupport}}
 \DeclareOption{nohyperreflinkcolor}{\boolfalse{hyperreflinkcolor}}
@@ -51,6 +52,7 @@
 \DeclareOption{toctotoc}{\booltrue{toctoc}}
 \DeclareOption{parskip}{\booltrue{parskip}}
 \DeclareOption{headsepline}{\booltrue{headsepline}}
+\DeclareOption{prepd}{\booltrue{prepd}} % Simplified report for the Preparation for Dissertation (PREPD) course
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{\baseclass}}
 
 \ProcessOptions\relax
@@ -143,8 +145,6 @@
 
 \RequirePackage{scrbase} % Required for handling language-dependent names of sections/document elements
 
-\RequirePackage{scrhack} % Loads fixes for various packages
-
 \RequirePackage{setspace} % Required for changing line spacing
 
 \RequirePackage{longtable} % Required for tables that span multiple pages (used in the symbols, abbreviations and physical constants pages)
@@ -158,10 +158,7 @@
 
 \RequirePackage{booktabs} % Required for better table rules
 
-\RequirePackage[utf8]{inputenc} % Required for inputting portuguese characters
 \RequirePackage[T1]{fontenc} % Output font encoding for portuguese characters
-\RequirePackage{lmodern} % use the Latin Modern fonts to avoid "blurring"
-
 \RequirePackage[autostyle=true]{csquotes} % Required to generate language-dependent quotes in the bibliography
 
 \RequirePackage{cmbright} % Default font: CM Bright, lighter sans-serif variant of Computer Modern Sans Serif 
@@ -176,7 +173,7 @@
   breakatwhitespace=false,         % sets if automatic breaks should only happen at whitespace
   breaklines=true,                 % sets automatic line breaking
   captionpos=b,                    % sets the caption-position to bottom
-  commentstyle=\color{green},    % comment style
+  commentstyle=\color{OliveGreen},    % comment style
   deletekeywords={...},            % if you want to delete keywords from the given language
   escapeinside={\%*}{*)},          % if you want to add LaTeX within your code
   extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
@@ -198,7 +195,7 @@
   title=\lstname                   % show the filename of files included with \lstinputlisting; also try caption instead of title
 }
 
-\RequirePackage[acronym,nonumberlist,toc]{glossaries} %Required to define acronyms and make glossaries
+\RequirePackage[acronym,nomain,nonumberlist,toc]{glossaries} %Required to define acronyms and make glossaries
 
 \RequirePackage[centerlast,small,sc]{caption} % Required for customising the captions
 \setlength{\captionmargin}{50pt}
@@ -213,7 +210,6 @@
 \newcommand\bhrule{\typeout{--------------------}}
 \newcommand\tttypeout[1]{\bhrule\typeout{\space #1}\bhrule}
 
-\newcommand{\HRule}{\rule{\linewidth}{0.5mm}} % New command to make the lines in the title page
 \newcommand{\decoRule}{\rule{.8\textwidth}{.4pt}} % New command for a rule to be used under figures
 
 \renewcommand{\abovechapterspace}{\vspace*{10pt}} % Reduce the whitespace above a chapter heading
@@ -240,6 +236,7 @@
 }
 
 \raggedbottom
+\emergencystretch=3em % Avoid overfull lines with long URLs
 
 %----------------------------------------------------------------------------------------
 %	PENALTIES
@@ -267,10 +264,6 @@
 \pagestyle{thesisSimple}
 \providepairofpagestyles[thesisSimple]{thesis}{%
 \automark*[section]{}%
-}
-\providepairofpagestyles[thesisSimple]{review}{%
-	\ofoot[\ttitle/\authorname]{\ttitle/\authorname}
-	\ifoot[\today]{\today}
 }
 \pagestyle{thesis}
 \ifbool{headsepline}{\KOMAoption{headsepline}{true}}{}
@@ -308,8 +301,6 @@ KOMA-script documentation for details.}]{fancyhdr}
 \newcommand*{\committeemembers}[1]{\def\committee{#1}}
 \newcommand*{\thesisdate}[1]{\def\tdate{#1}}
 \renewcommand*{\author}[1]{\def\authorname{#1}}
-\newcommand*{\university}[1]{\def\univname{#1}}
-\newcommand*{\department}[1]{\def\deptname{#1}}
 \newcommand*{\keywords}[1]{\def\keywordnames{#1}}
 
 %----------------------------------------------------------------------------------------
@@ -341,18 +332,56 @@ KOMA-script documentation for details.}]{fancyhdr}
 \providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\memberslabel}{Members}
 \providecaptionname{portuguese}{\memberslabel}{Vogais}
 
-\newcommand{\maketitlepage}{
+% Logos printed at the top of the title page. Redefine in main.tex with \renewcommand{\titlelogos}{...} to change them.
+\newcommand{\titlelogos}{%
+	\noindent\includegraphics[height=0.28in]{frontmatter/assets/isep-logo.pdf}\hfill
+	\includegraphics[height=0.35in]{frontmatter/assets/utp-logo.png}%
+}
+
+% PREPD report: same title page, but with the course description and without the evaluation committee
+\newcommand{\prepddisclamer}{Report for the course Preparation for Dissertation (PREPD) \\ MSc in Computer Engineering, Area of}
+\providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\prepddisclamer}{Report for the course Preparation for Dissertation (PREPD) \\ MSc in Computer Engineering, Area of}
+\providecaptionname{portuguese}{\prepddisclamer}{Relat\'orio da unidade curricular Prepara\c{c}\~ao para a Disserta\c{c}\~ao (PREPD) \\ Mestrado em Engenharia Inform\'atica, \'Area de Especializa\c{c}\~ao em}
+
+\newcommand{\maketitlepageprepd}{
 	\checktoopen
 	\begin{titlepage}
-	{\centering \includegraphics[width=3in]{/frontmatter/assets/isep_logo.pdf} \\}
-	\null\vfill
+	\titlelogos \\
+	\null\vfil
 	\begin{center}
-	{\Huge \bfseries \ttitle}\\ % Thesis title
-	\ifdefined\tsubtitle {\huge \bfseries \tsubtitle} \\ \fi % thesis sub title, if exists
+	{\Huge \bfseries \ttitle\par}
+	\ifdefined\tsubtitle {\huge \bfseries \tsubtitle} \\ \fi
 	\vfill
 	{\huge \bfseries \authorname}\\
 	\vfill
-	{\Large \bfseries \dissertationdisclamer~\subjectname}
+	{\Large \bfseries \prepddisclamer~\subjectname\par}
+	\end{center}
+	\vfill
+	{\large \bfseries \noindent \supervisorlabel: \supname } \\
+	\ifdefined\cosupname {\large \bfseries \cosupervisorlabel: \cosupname} \\ \fi
+	\vfill
+	\begin{center}
+	{\normalsize \tdate}
+	\end{center}
+	\end{titlepage}
+}
+
+\newcommand{\maketitlepage}{%
+	\ifbool{prepd}{\maketitlepageprepd}{\maketitlepagethesis}%
+}
+
+\newcommand{\maketitlepagethesis}{
+	\checktoopen
+	\begin{titlepage}
+	\titlelogos \\
+	\null\vfil
+	\begin{center}
+	{\Huge \bfseries \ttitle\par} % Thesis title
+	\ifdefined\tsubtitle {\huge \bfseries \tsubtitle} \\ \fi % Thesis sub title, if exists
+	\vfill
+	{\huge \bfseries \authorname}\\
+	\vfill
+	{\Large \bfseries \dissertationdisclamer~\subjectname\par}
 	\end{center}
 	\vfill
 	{\large \bfseries \noindent \advisorlabel: \advname } \\

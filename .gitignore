@@ -1,0 +1,8 @@
+# LaTeX build output
+build/
+
+# OS / editor files
+.DS_Store
+
+# Scratch folder (e.g. original logo sources)
+tmp/
