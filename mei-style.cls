@@ -1,5 +1,5 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% TMDEI Thesis Class File
+% MEI Thesis Class File
 % 
 % Based on MastersDoctoralThesis Version 1.2 by Vel (vel@latextemplates.com) and
 % Johannes Böttcher, downloaded from (21/11/15):
@@ -9,7 +9,7 @@
 %  Vel (vel@latextemplates.com)
 %  Johannes Böttcher
 %
-% Adapted to TMDEI/ISEP style (Dec/2015) by 
+% Adapted to MEI/ISEP style (Dec/2015) by 
 %  Nuno Pereira (nap@isep.ipp.pt) and 
 %  Paulo Baltarejo (pbs@isep.ipp.pt)
 %
@@ -28,7 +28,7 @@
 %----------------------------------------------------------------------------------------
 
 \NeedsTeXFormat{LaTeX2e}[1996/12/01]
-\newcommand{\classname}{tmdei-style}
+\newcommand{\classname}{mei-style}
 \ProvidesClass{\classname}
 \providecommand{\baseclass}{book}
 

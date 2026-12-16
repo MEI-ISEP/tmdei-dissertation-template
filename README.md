@@ -1,12 +1,12 @@
 # README #
 
-*TMDEI Dissertation  LaTeX Template*
+*MEI Dissertation LaTeX Template*
 
-This template explains the main formatting rules to apply to a Master Dissertation work for TMDEI, of the MSc in Computer Engineering of the Computer Engineering Department (DEI) of the School of Engineering (ISEP) of the Polytechnic of Porto (IPP).
+This template explains the main formatting rules to apply to a Master Dissertation work for the MSc in Computer Engineering (MEI), of the Computer Engineering Department (DEI) of the School of Engineering (ISEP) of the Polytechnic of Porto (IPP).
 
-**You can fork [this repository](https://github.com/MEI-ISEP/tmdei-dissertation-template) to make your own dissertation based on this template.**
+**You can fork [this repository](https://github.com/MEI-ISEP/master-dissertation-template) to make your own dissertation based on this template.**
 
-Based on MastersDoctoralThesis version 1.2 by Vel (vel@latextemplates.com) and Johannes Böttcher, downloaded from [LaTeXTemplates](http://www.LaTeXTemplates.com) in November/2015. Adapted to TMDEI/ISEP style (Dec/2015) by Nuno Pereira and Paulo Baltarejo (DEI/ISEP).
+Based on MastersDoctoralThesis version 1.2 by Vel (vel@latextemplates.com) and Johannes Böttcher, downloaded from [LaTeXTemplates](http://www.LaTeXTemplates.com) in November/2015. Adapted to MEI/ISEP style (Dec/2015) by Nuno Pereira and Paulo Baltarejo (DEI/ISEP).
 
 ## Online LaTeX Editors
 
@@ -72,7 +72,7 @@ Make sure you have the following tools installed: **pdflatex**, **makeglossaries
 
 ## Changing the title page logos
 
-The ISEP and UTP logos are defined by `\titlelogos` in `tmdei-style.cls`. To use different ones, add to `main.tex`:
+The ISEP and UTP logos are defined by `\titlelogos` in `mei-style.cls`. To use different ones, add to `main.tex`:
 
 ```latex
 \renewcommand{\titlelogos}{\includegraphics[height=0.3in]{path/to/logo.pdf}}
